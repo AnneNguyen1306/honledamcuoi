@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc nghiệm 50 Từ Vựng: EP33 - Lễ Cưới Hàn Quốc</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #fff8f8; /* Nền hồng nhạt lãng mạn */
+            color: #333; 
+            margin: 0; 
+            padding: 20px; 
+            font-size: 16px; 
+        }
+        .container { max-width: 95%; margin: 0 auto; } 
+        h1 { text-align: center; color: #b71540; font-size: 1.8em; margin-bottom: 20px; line-height: 1.4;}
+        
+        /* Bảng điểm ghim trên cùng */
+        .score-banner {
+            position: sticky;
+            top: 10px;
+            background: #d63031; /* Đỏ đô */
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            z-index: 100;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* --- KHUNG CÂU HỎI --- */
+        .question-card { 
+            background: #fff; 
+            border-radius: 12px; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08); 
+            border-top: 5px solid #fd79a8; /* Viền hồng hoa hồng */
+        }
+        .q-header { 
+            font-size: 1em; 
+            color: #000000; 
+            font-weight: bold; 
+            margin-bottom: 10px; 
+            text-transform: uppercase;
+        }
+        .q-word { 
+            font-size: 2.5em; 
+            font-weight: bold; 
+            color: #2d3436; 
+            margin-bottom: 15px; 
+            text-align: center; 
+        }
+        
+        /* Lưới đáp án */
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 600px) { .options { grid-template-columns: 1fr; } }
+        
+        .opt-btn { 
+            padding: 15px; font-size: 1.1em; border: 2px solid #ffeaa7; /* Vàng gold nhạt */
+            border-radius: 8px; background: #fff; cursor: pointer; 
+            transition: 0.2s; text-align: center; font-weight: bold; color: #2d3436;
+        }
+        .opt-btn:hover:not(:disabled) { border-color: #fd79a8; background: #fff0f5; }
+        .opt-btn:disabled { cursor: default; }
+        .opt-btn.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .opt-btn.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        
+        /* --- KHUNG GIẢI THÍCH CHI TIẾT --- */
+        .explanation { 
+            margin-top: 15px; 
+            padding: 15px; 
+            border-radius: 8px; 
+            background: #fdfefe; 
+            border-left: 5px solid #e17055; 
+            line-height: 1.6;
+            animation: fadeIn 0.4s ease-in-out;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+
+        .correct-ans { 
+            color: #c0392b; 
+            font-size: 1.3em; 
+            display: block; 
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .explanation .meaning { 
+            margin-bottom: 15px; 
+            color: #2c3e50; 
+            font-size: 1.15em; 
+        }
+        
+        /* --- KHU VỰC VÍ DỤ --- */
+        .example-box {
+            background: #f4f6f7; 
+            padding: 12px; 
+            border-radius: 6px; 
+            margin-bottom: 15px; 
+            border-left: 3px solid #0984e3;
+        }
+        .example-box .ex-header strong {
+            font-size: 1.2em;
+            color: #0984e3;
+        }
+
+        .example-box .kr-ex { 
+            font-weight: bold; 
+            font-size: 1.6em; 
+            color: #0984e3;
+            margin-left: 8px; 
+        }
+
+        .example-box .vn-ex { 
+            font-size: 1.2em; 
+            color: black; 
+            margin-top: 8px;
+        }
+
+        /* --- PHÂN TÍCH HÁN HÀN --- */
+        .han-viet-box {
+            display: block; 
+            background: #fdf2e9; 
+            color: black; 
+            padding: 12px; 
+            border-radius: 5px; 
+            font-size: 1.15em; 
+            border: 1px solid #f5cba7;
+        }
+        .han-viet-box span { 
+            font-weight: bold; 
+            color: #d35400; 
+            font-size: 1.1em;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bài tập Trắc nghiệm: 50 Từ vựng B2-C1<br> Chủ đề: Lễ Cưới Hàn Quốc (EP33)</h1>
+    <div class="score-banner" id="score-text">Điểm: 0 / 0 (Đã làm: 0/50)</div>
+    <div id="quiz-container"></div>
+</div>
+
+<script>
+// Dữ liệu 50 từ vựng lấy từ EP33 - Lễ cưới
+const vocabList = [
+    { kr: "예식장", vn: "Nhà hàng tiệc cưới (Lễ thức trường)", detail: "Nơi chuyên tổ chức lễ cưới (웨딩홀).", ex_kr: "한자로 하면 예식장이라고 할 수 있어요.", ex_vn: "Nếu nói bằng chữ Hán thì có thể gọi là Lễ thức trường.", han: "<span>예</span> (Lễ) + <span>식</span> (Thức) + <span>장</span> (Trường: nơi chốn)." },
+    { kr: "대여하다", vn: "Cho thuê, thuê mượn", detail: "Trả tiền để mượn và sử dụng một không gian hoặc đồ vật trong thời gian nhất định.", ex_kr: "웨딩홀을 대여해서 결혼식을 올립니다.", ex_vn: "Họ thuê hội trường tiệc cưới để tổ chức lễ cưới.", han: "<span>대</span> (Thải: cho mượn) + <span>여</span> (Dữ: cho)." },
+    { kr: "축의금", vn: "Tiền mừng cưới", detail: "Khoản tiền khách mời gửi tặng cô dâu chú rể để chúc mừng hạnh phúc.", ex_kr: "축의금이라는 건 결혼을 축하할 때에 내는 돈입니다.", ex_vn: "Tiền mừng là tiền đưa khi chúc mừng đám cưới.", han: "<span>축</span> (Chúc: chúc mừng) + <span>의</span> (Ý: tấm lòng) + <span>금</span> (Kim: tiền)." },
+    { kr: "혼주", vn: "Cha mẹ hai bên (Hôn chủ)", detail: "Người chủ trì hôn lễ, thường chỉ bố mẹ của cô dâu và chú rể.", ex_kr: "혼주는 신랑 신부의 부모님들이라고 했죠.", ex_vn: "Tôi đã nói Hôn chủ chính là bố mẹ của cô dâu chú rể mà.", han: "<span>혼</span> (Hôn: kết hôn) + <span>주</span> (Chủ: người chủ)." },
+    { kr: "하객", vn: "Khách mời dự tiệc", detail: "Những vị khách đến tham dự và chúc mừng lễ cưới.", ex_kr: "축하하기 위해 모인 손님들이라는 뜻이죠.", ex_vn: "Có nghĩa là những vị khách tụ họp lại để chúc mừng.", han: "<span>하</span> (Hạ: chúc mừng) + <span>객</span> (Khách)." },
+    { kr: "돋보이다", vn: "Nổi bật, tôn lên", detail: "Trông nổi trội, đẹp đẽ và dễ nhận thấy hơn những thứ khác.", ex_kr: "신부가 돋보이도록 다른 사람들은 점잖은 옷을 입습니다.", ex_vn: "Để cô dâu được nổi bật, những người khác sẽ mặc đồ trang nhã.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "민폐", vn: "Sự phiền toái, bất lịch sự", detail: "Hành động gây ảnh hưởng xấu, làm phiền người khác (đặc biệt nơi công cộng).", ex_kr: "하얀색 원피스를 입고 가는 건 정말 엄청난 민폐예요.", ex_vn: "Mặc váy trắng đến đám cưới thực sự là một sự vô duyên/bất lịch sự khủng khiếp.", han: "<span>민</span> (Dân: người dân) + <span>폐</span> (Tệ: điều xấu)." },
+    { kr: "접수처", vn: "Bàn tiếp tân, nơi tiếp nhận", detail: "Khu vực nhận tiền mừng cưới và ghi sổ khách mời ở sảnh tiệc.", ex_kr: "웨딩홀 입구에 있는 접수처를 찾아갑니다.", ex_vn: "Họ tìm đến quầy tiếp tân nằm ở lối vào hội trường.", han: "<span>접</span> (Tiếp) + <span>수</span> (Thụ: nhận) + <span>처</span> (Xứ: nơi chốn)." },
+    { kr: "방명록", vn: "Sổ ký tên (Phỏng danh lục)", detail: "Cuốn sổ để khách mời ghi lại tên mình nhằm lưu niệm.", ex_kr: "방명록이라는 곳에 이름도 적습니다.", ex_vn: "Họ cũng ghi tên vào một nơi gọi là sổ ký tên khách mời.", han: "<span>방</span> (Phỏng: thăm hỏi) + <span>명</span> (Danh: tên) + <span>록</span> (Lục: ghi chép)." },
+    { kr: "식권", vn: "Phiếu ăn", detail: "Vé được phát cho khách (sau khi gửi tiền mừng) để vào phòng tiệc ăn uống.", ex_kr: "식사할 때 내는 티켓이에요. 접수처에서 식권을 줍니다.", ex_vn: "Đó là vé nộp khi ăn uống. Ở quầy tiếp tân người ta sẽ phát phiếu ăn.", han: "<span>식</span> (Thực: ăn) + <span>권</span> (Khoán: vé)." },
+    { kr: "연회장", vn: "Phòng tiệc (Yến hội trường)", detail: "Không gian lớn trong nhà hàng tiệc cưới dùng để đãi tiệc khách mời.", ex_kr: "결혼식이 끝나면 다같이 연회장으로 이동을 해서 밥을 먹거든요.", ex_vn: "Đám cưới xong thì mọi người cùng di chuyển đến phòng tiệc để ăn.", han: "<span>연</span> (Yến: tiệc) + <span>회</span> (Hội) + <span>장</span> (Trường)." },
+    { kr: "신부대기실", vn: "Phòng chờ của cô dâu", detail: "Căn phòng được trang trí đẹp mắt để cô dâu ngồi chờ và chụp ảnh cùng khách mời.", ex_kr: "신부는 신부대기실 이라는 곳에서 앉아서 하객들을 맞이합니다.", ex_vn: "Cô dâu ngồi đón khách tại nơi gọi là phòng chờ của cô dâu.", han: "<span>신부</span> (Tân phụ) + <span>대기</span> (Đãi kỳ: chờ) + <span>실</span> (Thất: phòng)." },
+    { kr: "가방순이", vn: "Người xách túi cho cô dâu", detail: "Bạn thân/chị em gái giúp cô dâu cầm túi xách, giữ tiền mừng riêng và làm việc vặt.", ex_kr: "신부의 가방을 대신 들어주는 사람을 가방순이라고 합니다.", ex_vn: "Người xách hộ túi cho cô dâu được gọi là 'Gabang-suni'.", han: "🌱 <span>가방 (Túi) + 순이 (Hậu tố chỉ nữ).</span>" },
+    { kr: "잔심부름", vn: "Việc vặt", detail: "Những việc lặt vặt, sai bảo nhỏ lẻ.", ex_kr: "자그마한 것들을 자꾸자꾸 시키면 이걸 잔심부름이라고 합니다.", ex_vn: "Nếu cứ sai bảo những thứ nhỏ nhặt thì cái này gọi là việc vặt.", han: "🌱 <span>잔 (Nhỏ lẻ) + 심부름 (Việc sai vặt).</span>" },
+    { kr: "양가", vn: "Hai họ, hai gia đình", detail: "Gia đình nhà trai và gia đình nhà gái.", ex_kr: "신랑신부가 입장하기 전에 먼저 양가의 어머니들이 입장해요.", ex_vn: "Trước khi cô dâu chú rể bước vào thì mẹ của hai gia đình sẽ tiến vào trước.", han: "<span>양</span> (Lưỡng: hai) + <span>가</span> (Gia: nhà)." },
+    { kr: "단상", vn: "Bục, bục phát biểu (Đàn thượng)", detail: "Khu vực sân khấu nhô cao hơn sàn nhà trong hội trường.", ex_kr: "양가의 부모님이 입장하고 나면 단상 위로 올라갑니다.", ex_vn: "Sau khi bố mẹ hai bên tiến vào thì họ sẽ bước lên bục sân khấu.", han: "<span>단</span> (Đàn: cái bục) + <span>상</span> (Thượng: trên)." },
+    { kr: "화촉점화", vn: "Thắp nến cưới (Hoa chúc điểm hỏa)", detail: "Nghi thức hai người mẹ lên thắp nến trước lễ cưới để cầu chúc cho tương lai của cặp đôi.", ex_kr: "이걸 화촉점화라고 해요. 두 사람의 앞길을 밝게 비춰준다는 뜻이래요.", ex_vn: "Nghi thức này gọi là Thắp nến hoa chúc. Mang ý nghĩa soi sáng tương lai cho hai người.", han: "<span>화촉</span> (Hoa chúc: nến hoa) + <span>점화</span> (Điểm hỏa: thắp lửa)." },
+    { kr: "맞절", vn: "Nghi thức cúi chào nhau", detail: "Cô dâu chú rể đứng đối diện và cúi đầu chào nhau.", ex_kr: "신랑 신부가 서로에게 고개를 숙여서 꾸벅 인사를 합니다. 이걸 맞절이라고 해요.", ex_vn: "Cô dâu chú rể cúi đầu chào nhau. Cái này gọi là nghi thức chào nhau.", han: "<span>맞</span> (Đối diện) + <span>절</span> (Cúi lạy)." },
+    { kr: "주례", vn: "Chủ hôn", detail: "Người đứng ra chứng nhận, làm lễ và ban lời khuyên cho cô dâu chú rể.", ex_kr: "주례라는 건 결혼식을 인정해주고 이끌어주는 사람이에요.", ex_vn: "Chủ hôn là người công nhận và dẫn dắt buổi lễ cưới.", han: "<span>주</span> (Chủ) + <span>례</span> (Lễ)." },
+    { kr: "혼인서약", vn: "Lời thề nguyện kết hôn", detail: "Lời hứa hẹn gắn bó trọn đời của cô dâu và chú rể trong hôn lễ.", ex_kr: "혼인서약은 신랑과 신부가 함께하는 서약입니다.", ex_vn: "Lời thề kết hôn là lời thề ước mà cô dâu và chú rể cùng nhau thực hiện.", han: "<span>혼인</span> (Hôn nhân) + <span>서약</span> (Thệ ước: thề)." },
+    { kr: "성혼선언", vn: "Tuyên bố thành hôn", detail: "Lời tuyên bố chính thức xác nhận hai người đã trở thành vợ chồng.", ex_kr: "두 사람이 이제부터 신랑 신부입니다 하고 모든 사람들에게 말하는 거죠.", ex_vn: "Là việc nói cho mọi người biết 'Hai người từ giờ đã là cô dâu chú rể'.", han: "<span>성혼</span> (Thành hôn) + <span>선언</span> (Tuyên ngôn)." },
+    { kr: "조신하다", vn: "Thùy mị, thận trọng (Thao thân)", detail: "Hành động ăn nói cẩn thận, nhẹ nhàng, giữ ý tứ (thường dùng cho phụ nữ).", ex_kr: "보통 신부들은 조신하게 \"네!\" 하고 대답을 해요.", ex_vn: "Thường thì các cô dâu sẽ trả lời \"Vâng!\" một cách e lệ thùy mị.", han: "<span>조</span> (Thao: giữ gìn) + <span>신</span> (Thân: bản thân)." },
+    { kr: "생략하다", vn: "Lược bỏ, bỏ qua", detail: "Làm ngắn đi hoặc bỏ qua một bước/phần nào đó không cần thiết.", ex_kr: "굉장히 짧게 하거나 아예 그냥 생략해 버리기도 해요.", ex_vn: "Có thể làm cực kỳ ngắn hoặc thậm chí bỏ qua luôn cũng có.", han: "<span>생</span> (Tỉnh: bớt) + <span>략</span> (Lược: bỏ qua)." },
+    { kr: "축가", vn: "Bài hát chúc mừng", detail: "Bài hát do bạn bè hoặc ca sĩ hát tặng cô dâu chú rể trong đám cưới.", ex_kr: "결혼식을 축하하는 노래를 해줍니다. 이걸 축가라고 해요.", ex_vn: "Họ hát bài hát chúc mừng đám cưới. Cái này gọi là Chúc ca.", han: "<span>축</span> (Chúc: chúc mừng) + <span>가</span> (Ca: bài hát)." },
+    { kr: "축사", vn: "Bài diễn văn chúc mừng", detail: "Lời chúc mừng thường được viết ra thư và đọc lên trong đám cưới.", ex_kr: "편지를 써서 읽어주기도 합니다. 이걸 축사라고 해요.", ex_vn: "Cũng có khi họ viết thư rồi đọc lên. Cái này gọi là Chúc từ.", han: "<span>축</span> (Chúc) + <span>사</span> (Từ: lời nói)." },
+    { kr: "큰절", vn: "Cúi lạy (Lễ lớn)", detail: "Nghi thức quỳ gối, chống hai tay và rạp hẳn người xuống đất để thể hiện sự tôn kính cao nhất.", ex_kr: "신랑은 바닥에 넙죽 엎드려서 큰절을 하고요.", ex_vn: "Chú rể thì rạp hẳn người xuống sàn để lạy.", han: "🌱 <span>큰 (Lớn) + 절 (Lạy).</span>" },
+    { kr: "엎드리다", vn: "Nằm sấp, rạp người xuống", detail: "Tư thế úp mặt và ngực hướng xuống đất.", ex_kr: "신랑을 따라서 넙죽 그냥 바닥에 엎드려서 절을 해버렸대요.", ex_vn: "Nghe bảo cô ấy bắt chước chú rể nằm rạp luôn xuống sàn mà lạy.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "넙죽", vn: "Rạp xuống (ngay tắp lự)", detail: "Từ tượng hình/tượng thanh chỉ hành động nằm rạp xuống ngay lập tức không chút chần chừ.", ex_kr: "신랑은 바닥에 넙죽 엎드려서...", ex_vn: "Chú rể rạp người ngay xuống sàn...", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "이별", vn: "Sự chia ly", detail: "Rời xa nhau, chia tay.", ex_kr: "부모님들이랑 약간의 이별을 하게 되는 거일 수도 있어요.", ex_vn: "Cũng có thể coi đó là một sự chia ly nhẹ nhàng với bố mẹ.", han: "<span>이</span> (Ly: xa cách) + <span>별</span> (Biệt: chia tay)." },
+    { kr: "퇴장하다", vn: "Rời khỏi sân khấu/lễ đường", detail: "Hành động cô dâu chú rể bước ra khỏi lễ đường khi kết thúc buổi lễ.", ex_kr: "하객들에게 인사를 하고 퇴장을 해요.", ex_vn: "Họ chào quan khách rồi rời khỏi lễ đường.", han: "<span>퇴</span> (Thoái: lui) + <span>장</span> (Trường: nơi chốn)." },
+    { kr: "기념사진", vn: "Ảnh lưu niệm", detail: "Bức ảnh chụp chung để ghi nhớ lại một sự kiện quan trọng.", ex_kr: "모두가 단상 앞에 나와서 다같이 기념사진을 찍어요.", ex_vn: "Tất cả mọi người tiến lên phía trước bục và cùng nhau chụp ảnh lưu niệm.", han: "<span>기념</span> (Kỷ niệm) + <span>사진</span> (Tả chân: ảnh)." },
+    { kr: "마땅하다", vn: "Thích hợp, đáng lẽ", detail: "Phù hợp với hoàn cảnh hoặc điều kiện nào đó.", ex_kr: "마땅히 부케를 받을 친구가 없다면...", ex_vn: "Nếu không có người bạn nào thích hợp để nhận hoa cưới thì...", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "뷔페", vn: "Tiệc Buffet", detail: "Hình thức ăn uống tự phục vụ với nhiều món được bày sẵn.", ex_kr: "연회장에 있는 음식들은 대부분 뷔페에요.", ex_vn: "Đồ ăn trong phòng tiệc đa phần là buffet.", han: "🍽 <span>Từ ngoại lai (Buffet).</span>" },
+    { kr: "소지품", vn: "Vật dụng cá nhân", detail: "Những đồ vật mang theo bên người như túi xách, điện thoại.", ex_kr: "비어 있는 의자에다가 내 가방 같은 소지품을 놓습니다.", ex_vn: "Chúng ta đặt những vật dụng cá nhân như túi xách lên chiếc ghế trống.", han: "<span>소지</span> (Sở trì: mang theo) + <span>품</span> (Phẩm: đồ vật)." },
+    { kr: "잔치", vn: "Bữa tiệc, yến tiệc", detail: "Buổi tiệc lớn ăn mừng sự kiện vui vẻ của gia đình (như tiệc thôi nôi, tiệc cưới, mừng thọ).", ex_kr: "결혼식도 정말 큰 잔치잖아요.", ex_vn: "Đám cưới cũng là một bữa tiệc thực sự lớn mà.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "폐백", vn: "Nghi thức Pyebaek", detail: "Nghi thức sau lễ cưới hiện đại, cô dâu chú rể mặc Hanbok và cúi lạy chào gia đình nhà chồng.", ex_kr: "신랑 신부가 집안 어른들에게 인사를 드리는 예식을 폐백이라고 해요.", ex_vn: "Nghi lễ cô dâu chú rể chào hỏi người lớn trong nhà gọi là Pyebaek.", han: "<span>폐</span> (Tệ: quà biếu) + <span>백</span> (Bạch: lụa)." },
+    { kr: "대추", vn: "Quả táo tàu (Đại táo)", detail: "Loài quả khi khô màu đỏ sẫm, thường được ném trong lễ Pyebaek tượng trưng cho việc sinh con trai.", ex_kr: "대추는 그 안에 씨가 들어있기 때문에 아들을 뜻합니다.", ex_vn: "Táo tàu vì có hạt bên trong nên mang ý nghĩa tượng trưng cho con trai.", han: "🌱 <span>Từ Hán Hàn (대조 -> 대추).</span>" },
+    { kr: "밤", vn: "Hạt dẻ", detail: "Trong lễ Pyebaek, hạt dẻ được ném tượng trưng cho việc sinh con gái.", ex_kr: "밤은 안에 씨가 없죠. 그래서 딸을 뜻해요.", ex_vn: "Hạt dẻ không có hạt bên trong. Nên mang ý nghĩa là con gái.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "홀가분하다", vn: "Nhẹ nhõm, thảnh thơi", detail: "Tâm trạng trút bỏ được gánh nặng, cảm thấy nhẹ người.", ex_kr: "이제 홀가분하게 신혼 여행을 떠납니다.", ex_vn: "Bây giờ họ sẽ lên đường đi hưởng tuần trăng mật một cách nhẹ nhõm.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "신혼여행", vn: "Tuần trăng mật", detail: "Chuyến du lịch của cặp đôi mới cưới ngay sau hôn lễ.", ex_kr: "이제 홀가분하게 신혼 여행을 떠납니다.", ex_vn: "Bây giờ họ sẽ lên đường đi hưởng tuần trăng mật một cách nhẹ nhõm.", han: "<span>신혼</span> (Tân hôn) + <span>여행</span> (Lữ hành: du lịch)." },
+    { kr: "하객룩", vn: "Trang phục đi đám cưới", detail: "Cách ăn mặc của khách đến dự tiệc cưới, thường thanh lịch và tránh màu trắng.", ex_kr: "오피스룩 같이 입고 와요. 이걸 하객룩이라고 합니다.", ex_vn: "Họ mặc giống như đồ công sở vậy. Cái này được gọi là thời trang khách dự tiệc.", han: "<span>하객</span> (Khách dự tiệc) + <span>룩</span> (Look: ngoại hình/thời trang)." },
+    { kr: "차분하다", vn: "Điềm đạm, nhã nhặn", detail: "Màu sắc không quá sặc sỡ, tính cách trầm tĩnh.", ex_kr: "좀 차분하고 어두운 색깔의 옷들을 많이 입어요.", ex_vn: "Mọi người thường mặc những bộ quần áo tối màu và có màu sắc nhã nhặn.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "은하수", vn: "Dải ngân hà", detail: "Tập hợp hàng tỷ ngôi sao mờ ảo trên bầu trời đêm (chỉ phong cách trang trí tiệc cưới tối đèn).", ex_kr: "마치 은하수속에서 결혼식을 하는 것처럼 조명을 어둡게 해놓고...", ex_vn: "Họ để đèn mờ ảo như thể đang làm đám cưới giữa dải ngân hà vậy...", han: "<span>은하</span> (Ngân hà) + <span>수</span> (Thủy: nước/sông)." },
+    { kr: "지인", vn: "Người quen", detail: "Người có quen biết (bạn bè, đồng nghiệp...).", ex_kr: "내가 만약 신부를 아는 신부의 지인이라면...", ex_vn: "Giả sử tôi là người quen của cô dâu...", han: "<span>지</span> (Tri: biết) + <span>인</span> (Nhân: người)." },
+    { kr: "집순이", vn: "Người con gái thích ở nhà", detail: "Cô gái không thích ra ngoài, chỉ thích ru rú trong nhà.", ex_kr: "집에 있는 걸 좋아하는 여자는 집순이라고 불러요.", ex_vn: "Người phụ nữ thích ở nhà thì được gọi là Jipsuni.", han: "🌱 <span>집 (Nhà) + 순이 (Chỉ nữ).</span>" },
+    { kr: "심부름", vn: "Việc sai vặt", detail: "Việc đi mua hoặc làm cái gì đó theo lời nhờ vả/sai bảo của người khác.", ex_kr: "이렇게 뭔가 시키는 걸 심부름이라고 하죠.", ex_vn: "Việc sai bảo làm gì đó như thế này gọi là đi làm việc vặt.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "믿음직하다", vn: "Đáng tin cậy", detail: "Có cảm giác yên tâm, có thể tin tưởng giao phó công việc.", ex_kr: "가방순이는 정말로 믿음직한 사람에게만 시키겠죠.", ex_vn: "Việc làm người giữ túi cho cô dâu chắc hẳn chỉ giao cho người thực sự đáng tin cậy.", han: "🌱 <span>믿음 (Sự tin tưởng) + 직하다.</span>" },
+    { kr: "주례사", vn: "Bài phát biểu của chủ hôn", detail: "Lời dặn dò, chúc phúc của người chủ hôn dành cho cặp đôi.", ex_kr: "주례사가 있는데요 주례가 좋은 말들을 해주는 시간입니다.", ex_vn: "Sẽ có bài phát biểu của chủ hôn, là thời gian chủ hôn dành những lời tốt đẹp cho cặp đôi.", han: "<span>주례</span> (Chủ hôn) + <span>사</span> (Từ: lời nói)." },
+    { kr: "버진 로드", vn: "Đường băng tiệc cưới (Virgin road)", detail: "Con đường trải thảm mà cô dâu chú rể bước đi trong lễ đường.", ex_kr: "어머님들이 손을 꼭 잡고 버진 로드를 걸어서 입장합니다.", ex_vn: "Các mẹ nắm chặt tay nhau và bước đi trên con đường thảm tiến vào.", han: "👰 <span>Từ Konglish (Virgin + Road).</span>" },
+    { kr: "빵 터지다", vn: "Phá lên cười", detail: "Cười phá lên một cách bất ngờ, bật cười nắc nẻ.", ex_kr: "실제로 이런 모습을 본다면 정말 다같이 빵 터질 것 같아요.", ex_vn: "Nếu thực sự nhìn thấy cảnh tượng đó thì chắc mọi người đều sẽ phá lên cười mất.", han: "🌱 <span>Từ lóng (빵: tiếng nổ + 터지다: vỡ ra).</span>" }
+];
+
+// Trộn mảng 50 từ
+vocabList.sort(() => 0.5 - Math.random());
+
+// Tạo cấu trúc câu hỏi
+const quizData = vocabList.map((item, index) => {
+    let pool = vocabList.filter((_, i) => i !== index);
+    pool.sort(() => 0.5 - Math.random());
+    let distractors = [pool[0].vn, pool[1].vn, pool[2].vn];
+    
+    let options = [...distractors, item.vn];
+    options.sort(() => 0.5 - Math.random());
+    
+    return {
+        kr: item.kr,
+        options: options,
+        correctIndex: options.indexOf(item.vn),
+        answerText: item.vn,
+        detail: item.detail,
+        ex_kr: item.ex_kr,
+        ex_vn: item.ex_vn,
+        han: item.han
+    };
+});
+
+let score = 0;
+let answeredCount = 0;
+const container = document.getElementById('quiz-container');
+
+function renderQuiz() {
+    let html = '';
+    quizData.forEach((q, qIndex) => {
+        html += `
+        <div class="question-card" id="q-card-${qIndex}">
+            <div class="q-header">Câu ${qIndex + 1} / 50</div>
+            <div class="q-word">${q.kr}</div>
+            <div class="options" id="opts-${qIndex}">
+                ${q.options.map((opt, oIndex) => `
+                    <button class="opt-btn" onclick="checkAns(${qIndex}, ${oIndex}, this)">${opt}</button>
+                `).join('')}
+            </div>
+            
+            <div class="explanation" id="exp-${qIndex}" style="display:none;">
+                <strong class="correct-ans">✅ Đáp án đúng: ${q.answerText}</strong>
+                <div class="meaning"><em>Giải nghĩa:</em> ${q.detail}</div>
+                
+                <div class="example-box">
+                    <div class="ex-header">
+                        📖 <strong>Ví dụ:</strong> <span class="kr-ex">${q.ex_kr}</span>
+                    </div>
+                    <div class="vn-ex">➔ ${q.ex_vn}</div>
+                </div>
+
+                <div class="han-viet-box">🔍 <strong>Phân tích:</strong> ${q.han}</div>
+            </div>
+        </div>
+        `;
+    });
+    container.innerHTML = html;
+}
+
+function checkAns(qIndex, selectedIndex, btnElement) {
+    const q = quizData[qIndex];
+    const optionsDiv = document.getElementById(`opts-${qIndex}`);
+    const buttons = optionsDiv.querySelectorAll('.opt-btn');
+    
+    buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correctIndex) {
+            btn.classList.add('correct');
+        } else if (idx === selectedIndex) {
+            btn.classList.add('wrong');
+        }
+    });
+    
+    answeredCount++;
+    if (selectedIndex === q.correctIndex) {
+        score++;
+    }
+    
+    document.getElementById('score-text').innerText = `Điểm: ${score} / ${answeredCount} (Đã làm: ${answeredCount}/50)`;
+    document.getElementById(`exp-${qIndex}`).style.display = 'block';
+}
+
+window.onload = renderQuiz;
+</script>
+
+</body>
+</html>
